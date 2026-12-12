@@ -8,12 +8,14 @@ function ProductManagement() {
     const [loading, setLoading] = useState(false);
 
     const [product, setProduct] = useState({
-        name: "",
-        category: "",
-        description: "",
-        customization: "",
-        price: ""
-    });
+    name: "",
+    category: "",
+    description: "",
+    customization: "",
+    price: "",
+    customizationCharge: "",
+    materialCharge: ""
+});
 
     const [images, setImages] = useState([]);
 
@@ -84,6 +86,8 @@ function ProductManagement() {
             formData.append("description", product.description);
             formData.append("customization", product.customization);
             formData.append("price", product.price);
+            formData.append("customizationCharge", product.customizationCharge || 0);
+            formData.append("materialCharge", product.materialCharge || 0);
 
             images.forEach((image) => {
                 formData.append("images", image.file);
@@ -110,12 +114,14 @@ function ProductManagement() {
             ]);
 
             setProduct({
-                name: "",
-                category: "",
-                description: "",
-                customization: "",
-                price: ""
-            });
+    name: "",
+    category: "",
+    description: "",
+    customization: "",
+    price: "",
+    customizationCharge: "",
+    materialCharge: ""
+});
 
             // Clear image previews
             images.forEach((image) => {
@@ -137,7 +143,10 @@ function ProductManagement() {
             setLoading(false);
         }
     };
-
+    const finalPrice =
+    Number(product.price || 0) +
+    Number(product.customizationCharge || 0) +
+    Number(product.materialCharge || 0);
     return (
         <div className="product-management">
 
@@ -223,9 +232,36 @@ function ProductManagement() {
                                 required
                             />
                         </div>
+                        
+<div className="product-field">
+    <label>Customization Charge (₹)</label>
+    <input
+        type="number"
+        name="customizationCharge"
+        value={product.customizationCharge}
+        onChange={handleChange}
+        placeholder="Enter customization charge"
+        min="0"
+    />
+</div>
+
+<div className="product-field">
+    <label>Additional Material Charge (₹)</label>
+    <input
+        type="number"
+        name="materialCharge"
+        value={product.materialCharge}
+        onChange={handleChange}
+        placeholder="Enter material charge"
+        min="0"
+    />
+</div>
 
                     </div>
-
+                      <div className="final-price-preview">
+    <h3>Final Product Price</h3>
+    <h2>₹{finalPrice}</h2>
+</div>
                     {/* IMAGE UPLOAD */}
 
                     <div className="product-image-upload">
@@ -310,7 +346,22 @@ function ProductManagement() {
 
                                     <p>{item.description}</p>
 
-                                    <strong>₹{item.price}</strong>
+                                   <div className="product-pricing">
+    <p>Base Price: ₹{item.price}</p>
+
+    <p>Customization: ₹{item.customizationCharge || 0}</p>
+
+    <p>Additional Material: ₹{item.materialCharge || 0}</p>
+
+    <h3>
+        Final Price: ₹
+        {
+            Number(item.price) +
+            Number(item.customizationCharge || 0) +
+            Number(item.materialCharge || 0)
+        }
+    </h3>
+</div>
 
                                 </div>
 

@@ -171,3 +171,40 @@
         grid-column: span 1;
     }
 }
+
+.final-price-preview {
+    margin-top: 20px;
+    padding: 18px;
+    background: #f3edfc;
+    border-radius: 10px;
+}
+
+.final-price-preview h3 {
+    color: #555;
+    margin-bottom: 8px;
+}
+
+.final-price-preview h2 {
+    color: #6c4ab6;
+    font-size: 26px;
+}
+.product-pricing {
+    margin-top: 12px;
+    padding: 15px;
+    background: #f8f5fc;
+    border-radius: 10px;
+}
+
+.product-pricing p {
+    margin: 6px 0;
+    color: #555;
+    font-size: 14px;
+}
+
+.product-pricing h3 {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid #ddd;
+    color: #6c4ab6;
+    font-size: 18px;
+}

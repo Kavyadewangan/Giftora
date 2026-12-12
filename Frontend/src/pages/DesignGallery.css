@@ -1,0 +1,181 @@
+
+.design-gallery {
+    padding: 25px;
+    color: #333;
+}
+
+.design-gallery h2 {
+    font-size: 26px;
+    margin-bottom: 8px;
+}
+
+.design-subtitle {
+    color: #777;
+    margin-bottom: 25px;
+}
+
+/* ADD DESIGN FORM */
+
+.design-form {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+    max-width: 700px;
+}
+
+.design-form h3 {
+    margin-bottom: 20px;
+    color: #6c4ab6;
+}
+
+.design-field {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 18px;
+}
+
+.design-field label {
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.design-field input,
+.design-field select,
+.design-field textarea {
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    font-size: 14px;
+    outline: none;
+}
+
+.design-field input:focus,
+.design-field select:focus,
+.design-field textarea:focus {
+    border-color: #8b68c7;
+}
+
+.design-field textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+/* IMAGE PREVIEW */
+
+.design-preview {
+    margin-bottom: 18px;
+}
+
+.design-preview img {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+}
+
+/* BUTTONS */
+
+.design-form button,
+.design-card button {
+    background: #6c4ab6;
+    color: white;
+    border: none;
+    padding: 11px 20px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.design-form button:hover,
+.design-card button:hover {
+    background: #57369d;
+}
+
+.design-form button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* GALLERY */
+
+.gallery-heading {
+    margin: 30px 0 18px;
+    font-size: 21px;
+}
+
+.design-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 22px;
+}
+
+.design-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+    transition: transform 0.2s ease;
+}
+
+.design-card:hover {
+    transform: translateY(-4px);
+}
+
+.design-card > img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+}
+
+.design-card-content {
+    padding: 16px;
+}
+
+.design-card-content h3 {
+    margin-bottom: 8px;
+    font-size: 18px;
+}
+
+.design-card-content span {
+    display: inline-block;
+    background: #f0eafa;
+    color: #6c4ab6;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.design-card-content p {
+    margin: 12px 0;
+    color: #666;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.design-card button {
+    background: #e74c3c;
+    padding: 9px 15px;
+}
+
+.design-card button:hover {
+    background: #c0392b;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+    .design-gallery {
+        padding: 15px;
+    }
+
+    .design-form {
+        padding: 18px;
+    }
+
+    .design-grid {
+        grid-template-columns: 1fr;
+    }
+}

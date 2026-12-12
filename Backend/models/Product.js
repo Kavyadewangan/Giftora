@@ -22,6 +22,14 @@ const productSchema = new mongoose.Schema({
         type: Number,
         required: true
     },
+    customizationCharge: {
+        type: Number,
+        default: 0
+    },
+    materialCharge: {
+        type: Number,
+        default: 0
+    },
     images: {
         type: [String],
         default: []

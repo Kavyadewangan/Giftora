@@ -39,20 +39,29 @@ const upload = multer({
 // ADD PRODUCT
 router.post("/", upload.array("images", 10), async (req, res) => {
     try {
-        const { name, category, description, customization, price } = req.body;
-
+const {
+    name,
+    category,
+    description,
+    customization,
+    price,
+    customizationCharge,
+    materialCharge
+} = req.body;
         const imagePaths = req.files.map(file => {
             return `/uploads/${file.filename}`;
         });
 
-        const product = await Product.create({
-            name,
-            category,
-            description,
-            customization,
-            price,
-            images: imagePaths
-        });
+       const product = await Product.create({
+    name,
+    category,
+    description,
+    customization,
+    price,
+    customizationCharge: Number(customizationCharge) || 0,
+    materialCharge: Number(materialCharge) || 0,
+    images: imagePaths
+});
 
         res.status(201).json({
             message: "Product added successfully",

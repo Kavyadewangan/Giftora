@@ -1,0 +1,141 @@
+
+.service-areas {
+    padding: 25px;
+    color: #333;
+}
+
+.service-areas h2 {
+    font-size: 26px;
+    margin-bottom: 8px;
+}
+
+.service-subtitle {
+    color: #777;
+    margin-bottom: 25px;
+}
+
+/* FORM */
+
+.service-form {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+    max-width: 850px;
+}
+
+.service-form h3 {
+    color: #6c4ab6;
+    margin-bottom: 22px;
+}
+
+.service-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.service-field {
+    display: flex;
+    flex-direction: column;
+}
+
+.service-field label {
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.service-field input {
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    font-size: 14px;
+    outline: none;
+}
+
+.service-field input:focus {
+    border-color: #8b68c7;
+}
+
+.service-form button {
+    margin-top: 22px;
+    background: #6c4ab6;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.service-form button:hover {
+    background: #57369d;
+}
+
+.service-form button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* SERVICE AREA CARDS */
+
+.service-heading {
+    margin: 32px 0 18px;
+    font-size: 21px;
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+.service-card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+    border-left: 4px solid #6c4ab6;
+}
+
+.service-card h3 {
+    color: #6c4ab6;
+    margin-bottom: 15px;
+}
+
+.service-card p {
+    color: #666;
+    margin: 10px 0;
+    font-size: 14px;
+}
+
+.service-card button {
+    margin-top: 12px;
+    background: #e74c3c;
+    color: white;
+    border: none;
+    padding: 9px 15px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.service-card button:hover {
+    background: #c0392b;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+    .service-areas {
+        padding: 15px;
+    }
+
+    .service-form {
+        padding: 18px;
+    }
+
+    .service-form-grid {
+        grid-template-columns: 1fr;
+    }
+}

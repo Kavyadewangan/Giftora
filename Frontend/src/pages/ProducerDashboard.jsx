@@ -2,7 +2,15 @@ import BusinessProfile from "./BusinessProfile";
 import { useState } from "react";
 import "./ProducerDashboard.css";
 import ProductManagement from "./ProductManagement";
-
+import MaterialsStock from "./MaterialsStock";
+import DesignGallery from "./DesignGallery";
+import ServiceAreas from "./ServiceAreas";
+import OrderManagement from "./OrderManagement";
+import QuotationManagement from "./QuotationManagement";
+import Messages from "./Messages";
+import ProductionUpdates from "./ProductionUpdates";
+import WorkshopVisits from "./WorkshopVisits";
+import Reviews from "./Reviews";
 function ProducerDashboard() {
     const [activePage, setActivePage] = useState("Overview");
 
@@ -12,7 +20,6 @@ function ProducerDashboard() {
         "Products",
         "Design Gallery",
         "Materials & Stock",
-        "Pricing",
         "Service Areas",
         "Orders",
         "Quotations",
@@ -100,10 +107,35 @@ function ProducerDashboard() {
 {activePage === "Products" && (
     <ProductManagement />
 )}
-
+{activePage === "Materials & Stock" && (
+    <MaterialsStock />
+)}
+{activePage === "Design Gallery" && (
+    <DesignGallery />
+)}
+{activePage === "Service Areas" && (
+    <ServiceAreas />
+)}
+{activePage === "Orders" && (
+    <OrderManagement />
+)}      
+{activePage === "Explore Products" && <ExploreProducts />}
+{activePage === "Quotations" && <QuotationManagement />}
+{activePage === "Messages" && <Messages />}
+{activePage === "Production Updates" && <ProductionUpdates />}
+{activePage === "Workshop Visits" && <WorkshopVisits />}   
+{activePage === "Reviews" && <Reviews />} 
 {activePage !== "Overview" &&
  activePage !== "Business Profile" &&
- activePage !== "Products" && (
+ activePage !== "Products" &&
+ activePage !== "Materials & Stock" &&
+ activePage !== "Design Gallery" &&
+ activePage !== "Service Areas" &&
+ activePage != "Explore Products" && 
+ activePage !== "Messages" &&
+ activePage !== "Production Updates" &&
+ activePage !== "Workshop Visits" &&
+ activePage !== "Reviews" && (
     <section className="overview-section">
         <h2>{activePage}</h2>
         <p>We'll build this section next!</p>

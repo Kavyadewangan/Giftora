@@ -1,0 +1,20 @@
+
+# Dependencies
+node_modules/
+
+# Environment variables and secrets
+.env
+.env.*
+
+# Keep example environment files if you create them
+!.env.example
+
+# Uploaded images
+Backend/uploads/
+
+# Build files
+Frontend/dist/
+
+# Logs
+*.log
+npm-debug.log*
