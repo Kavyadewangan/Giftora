@@ -5,6 +5,7 @@ import "./ProductManagement.css";
 function ProductManagement() {
 
     const [products, setProducts] = useState([]);
+    const [producerId, setProducerId] = useState("");
     const [loading, setLoading] = useState(false);
 
     const [product, setProduct] = useState({
@@ -21,7 +22,26 @@ function ProductManagement() {
 
     // FETCH PRODUCTS FROM DATABASE
     useEffect(() => {
+          const fetchProducer = async () => {
+    try {
+        const response = await fetch(
+            "http://localhost:5000/api/business"
+        );
 
+        if (!response.ok) {
+            throw new Error("Could not fetch producer profile");
+        }
+
+        const data = await response.json();
+
+        setProducerId(data._id);
+
+    } catch (error) {
+        console.error("Error fetching producer:", error);
+    }
+};
+
+fetchProducer();
         const fetchProducts = async () => {
             try {
                 const response = await fetch(
@@ -80,7 +100,13 @@ function ProductManagement() {
         try {
 
             const formData = new FormData();
+            if (!producerId) {
+    alert("Producer profile not found. Please save your business profile first.");
+    setLoading(false);
+    return;
+}
 
+formData.append("producerId", producerId);
             formData.append("name", product.name);
             formData.append("category", product.category);
             formData.append("description", product.description);

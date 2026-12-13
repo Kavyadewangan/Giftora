@@ -46,13 +46,15 @@ const {
     customization,
     price,
     customizationCharge,
-    materialCharge
+    materialCharge,
+    producerId
 } = req.body;
         const imagePaths = req.files.map(file => {
             return `/uploads/${file.filename}`;
         });
 
        const product = await Product.create({
+    producerId,
     name,
     category,
     description,
@@ -75,7 +77,22 @@ const {
         });
     }
 });
+// GET PRODUCTS BY PRODUCER
+router.get("/producer/:producerId", async (req, res) => {
+    try {
+        const products = await Product.find({
+            producerId: req.params.producerId
+        }).sort({ createdAt: -1 });
 
+        res.status(200).json(products);
+
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({
+            message: "Error fetching producer products"
+        });
+    }
+});
 // GET ALL PRODUCTS
 router.get("/", async (req, res) => {
     try {

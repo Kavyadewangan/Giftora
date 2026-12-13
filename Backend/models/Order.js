@@ -19,9 +19,19 @@ const orderSchema = new mongoose.Schema({
     },
 
     customization: {
-        type: String,
-        default: ""
-    },
+    type: String,
+    default: ""
+},
+
+customizationDetails: {
+    color: { type: String, default: "" },
+    size: { type: String, default: "" },
+    material: { type: String, default: "" },
+    design: { type: String, default: "" },
+    customText: { type: String, default: "" },
+    position: { type: String, default: "" },
+    uploadedImage: { type: String, default: "" }
+},
 
     totalAmount: {
         type: Number,

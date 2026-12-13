@@ -178,33 +178,7 @@ function QuotationManagement() {
                             </div>
                         )}
 
-                        {item.status === "Quoted" && (
-                            <div className="quotation-actions">
-
-                                <button
-                                    disabled={loading}
-                                    onClick={() =>
-                                        updateQuotation(item._id, {
-                                            status: "Accepted"
-                                        })
-                                    }
-                                >
-                                    Mark Accepted
-                                </button>
-
-                                <button
-                                    disabled={loading}
-                                    onClick={() =>
-                                        updateQuotation(item._id, {
-                                            status: "Rejected"
-                                        })
-                                    }
-                                >
-                                    Reject
-                                </button>
-
-                            </div>
-                        )}
+             
 
                     </div>
 

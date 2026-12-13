@@ -2,6 +2,11 @@
 const mongoose = require("mongoose");
 
 const productSchema = new mongoose.Schema({
+    producerId: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "BusinessProfile",
+    default: null
+},
     name: {
         type: String,
         required: true
