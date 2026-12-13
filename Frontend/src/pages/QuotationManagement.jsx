@@ -15,7 +15,7 @@ function QuotationManagement() {
     const fetchQuotations = async () => {
         try {
             const response = await fetch(
-                "http://localhost:5000/api/quotations"
+                "https://giftora-backend-i5p6.onrender.com/api/quotations"
             );
 
             const data = await response.json();
@@ -35,7 +35,7 @@ function QuotationManagement() {
             setLoading(true);
 
             const response = await fetch(
-                `http://localhost:5000/api/quotations/${id}`,
+                `https://giftora-backend-i5p6.onrender.com/api/quotations/${id}`,
                 {
                     method: "PUT",
                     headers: {

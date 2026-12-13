@@ -23,7 +23,7 @@ function ServiceAreas() {
     const fetchAreas = async () => {
         try {
             const response = await fetch(
-                "http://localhost:5000/api/service-areas"
+                "https://giftora-backend-i5p6.onrender.com/api/service-areas"
             );
 
             const data = await response.json();
@@ -52,7 +52,7 @@ function ServiceAreas() {
             setLoading(true);
 
             const response = await fetch(
-                "http://localhost:5000/api/service-areas",
+                "https://giftora-backend-i5p6.onrender.com/api/service-areas",
                 {
                     method: "POST",
                     headers: {
@@ -97,7 +97,7 @@ function ServiceAreas() {
 
         try {
             const response = await fetch(
-                `http://localhost:5000/api/service-areas/${id}`,
+                `https://giftora-backend-i5p6.onrender.com/api/service-areas/${id}`,
                 {
                     method: "DELETE"
                 }

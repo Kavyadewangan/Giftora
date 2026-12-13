@@ -6,7 +6,7 @@ function ProductionUpdates() {
     const [orders, setOrders] = useState([]);
 
     useEffect(() => {
-        fetch("http://localhost:5000/api/orders")
+        fetch("https://giftora-backend-i5p6.onrender.com/api/orders")
             .then(res => res.json())
             .then(data => setOrders(data))
             .catch(err => console.log(err));
@@ -15,7 +15,7 @@ function ProductionUpdates() {
 const updateProductionStatus = async (id, status) => {
     try {
         const response = await fetch(
-            `http://localhost:5000/api/orders/${id}/status`,
+            `https://giftora-backend-i5p6.onrender.com/api/orders/${id}/status`,
             {
                 method: "PUT",
                 headers: {

@@ -15,7 +15,7 @@ function ExploreProducts() {
     const fetchProducts = async () => {
         try {
             const response = await fetch(
-                "http://localhost:5000/api/products"
+                "https://giftora-backend-i5p6.onrender.com/api/products"
             );
 
             const data = await response.json();
@@ -57,7 +57,7 @@ function ExploreProducts() {
 
                                 {product.images && product.images.length > 0 ? (
                                     <img
-                                        src={`http://localhost:5000/${product.images[0]}`}
+                                        src={`https://giftora-backend-i5p6.onrender.com/${product.images[0]}`}
                                         alt={product.name}
                                     />
                                 ) : (

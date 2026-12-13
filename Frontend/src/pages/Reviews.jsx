@@ -6,7 +6,7 @@ function Reviews() {
     const [reviews, setReviews] = useState([]);
 
     useEffect(() => {
-        fetch("http://localhost:5000/api/reviews")
+        fetch("https://giftora-backend-i5p6.onrender.com/api/reviews")
             .then(res => res.json())
             .then(data => setReviews(data))
             .catch(err => console.log(err));
@@ -15,7 +15,7 @@ function Reviews() {
 const handleReply = async (id) => {
     try {
         const response = await fetch(
-            `http://localhost:5000/api/reviews/${id}/reply`,
+            `https://giftora-backend-i5p6.onrender.com/api/reviews/${id}/reply`,
             {
                 method: "PUT",
                 headers: {

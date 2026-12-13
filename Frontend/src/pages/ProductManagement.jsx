@@ -25,7 +25,7 @@ function ProductManagement() {
           const fetchProducer = async () => {
     try {
         const response = await fetch(
-            "http://localhost:5000/api/business"
+            "https://giftora-backend-i5p6.onrender.com/api/business"
         );
 
         if (!response.ok) {
@@ -45,7 +45,7 @@ fetchProducer();
         const fetchProducts = async () => {
             try {
                 const response = await fetch(
-                    "http://localhost:5000/api/products"
+                    "https://giftora-backend-i5p6.onrender.com/api/products"
                 );
 
                 if (!response.ok) {
@@ -120,7 +120,7 @@ formData.append("producerId", producerId);
             });
 
             const response = await fetch(
-                "http://localhost:5000/api/products",
+                "https://giftora-backend-i5p6.onrender.com/api/products",
                 {
                     method: "POST",
                     body: formData
@@ -352,7 +352,7 @@ formData.append("producerId", producerId);
                                 {item.images && item.images.length > 0 ? (
 
                                     <img
-                                        src={`http://localhost:5000${item.images[0]}`}
+                                        src={`https://giftora-backend-i5p6.onrender.com${item.images[0]}`}
                                         alt={item.name}
                                     />
 

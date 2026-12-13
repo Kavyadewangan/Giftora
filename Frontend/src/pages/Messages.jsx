@@ -17,7 +17,7 @@ function Messages() {
     const fetchConversations = async () => {
         try {
             const response = await fetch(
-                "http://localhost:5000/api/messages"
+                "https://giftora-backend-i5p6.onrender.com/api/messages"
             );
 
             const data = await response.json();
@@ -41,7 +41,7 @@ function Messages() {
             setLoading(true);
 
             const response = await fetch(
-                `http://localhost:5000/api/messages/${selectedConversation._id}/reply`,
+                `https://giftora-backend-i5p6.onrender.com/api/messages/${selectedConversation._id}/reply`,
                 {
                     method: "POST",
                     headers: {
@@ -85,7 +85,7 @@ function Messages() {
 
         try {
             const response = await fetch(
-                `http://localhost:5000/api/messages/${selectedConversation._id}/status`,
+                `https://giftora-backend-i5p6.onrender.com/api/messages/${selectedConversation._id}/status`,
                 {
                     method: "PUT",
                     headers: {

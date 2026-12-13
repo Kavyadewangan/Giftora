@@ -23,7 +23,7 @@ function DesignGallery() {
 
     const fetchDesigns = async () => {
         try {
-            const response = await fetch("http://localhost:5000/api/designs");
+            const response = await fetch("https://giftora-backend-i5p6.onrender.com/api/designs");
             const data = await response.json();
 
             if (response.ok) {
@@ -72,7 +72,7 @@ function DesignGallery() {
             setLoading(true);
 
             const response = await fetch(
-                "http://localhost:5000/api/designs",
+                "https://giftora-backend-i5p6.onrender.com/api/designs",
                 {
                     method: "POST",
                     body: formData
@@ -116,7 +116,7 @@ function DesignGallery() {
 
         try {
             const response = await fetch(
-                `http://localhost:5000/api/designs/${id}`,
+                `https://giftora-backend-i5p6.onrender.com/api/designs/${id}`,
                 {
                     method: "DELETE"
                 }
@@ -221,7 +221,7 @@ function DesignGallery() {
                     <div className="design-card" key={item._id}>
 
                         <img
-                            src={`http://localhost:5000${item.image}`}
+                            src={`https://giftora-backend-i5p6.onrender.com${item.image}`}
                             alt={item.name}
                         />
 

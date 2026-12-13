@@ -15,7 +15,7 @@ function MaterialsStock() {
 
     // FETCH MATERIALS FROM DATABASE
     useEffect(() => {
-        fetch("http://localhost:5000/api/materials")
+        fetch("https://giftora-backend-i5p6.onrender.com/api/materials")
             .then((response) => {
                 if (!response.ok) {
                     throw new Error("Failed to fetch materials");
@@ -41,7 +41,7 @@ const updateStock = async (item, amount) => {
 
     try {
         const response = await fetch(
-            `http://localhost:5000/api/materials/${item._id}`,
+            `https://giftora-backend-i5p6.onrender.com/api/materials/${item._id}`,
             {
                 method: "PUT",
                 headers: {
@@ -108,7 +108,7 @@ const handleDeleteMaterial = async (item) => {
 
     try {
         const response = await fetch(
-            `http://localhost:5000/api/materials/${item._id}`,
+            `https://giftora-backend-i5p6.onrender.com/api/materials/${item._id}`,
             {
                 method: "DELETE"
             }
@@ -161,7 +161,7 @@ const handleDeleteMaterial = async (item) => {
 
         try {
             const response = await fetch(
-                "http://localhost:5000/api/materials",
+                "https://giftora-backend-i5p6.onrender.com/api/materials",
                 {
                     method: "POST",
                     headers: {

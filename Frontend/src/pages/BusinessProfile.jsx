@@ -24,7 +24,7 @@ function BusinessProfile() {
         const fetchProfile = async () => {
             try {
                 const response = await fetch(
-                    "http://localhost:5000/api/business"
+                    "https://giftora-backend-i5p6.onrender.com/api/business"
                 );
 
                 if (response.status === 404) {
@@ -47,7 +47,7 @@ function BusinessProfile() {
                 });
 
                 if (data.logo) {
-                    setImage(`http://localhost:5000${data.logo}`);
+                    setImage(`https://giftora-backend-i5p6.onrender.com${data.logo}`);
                 }
 
                 setSaved(true);
@@ -104,7 +104,7 @@ function BusinessProfile() {
             }
 
             const response = await fetch(
-                "http://localhost:5000/api/business",
+                "https://giftora-backend-i5p6.onrender.com/api/business",
                 {
                     method: "POST",
                     body: formData
@@ -127,7 +127,7 @@ function BusinessProfile() {
             });
 
             if (data.profile.logo) {
-                setImage(`http://localhost:5000${data.profile.logo}`);
+                setImage(`https://giftora-backend-i5p6.onrender.com${data.profile.logo}`);
             }
 
             setLogoFile(null);

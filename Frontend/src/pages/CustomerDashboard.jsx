@@ -47,7 +47,7 @@ const [customization, setCustomization] = useState({
 const fetchMyOrders = async () => {
     try {
         const response = await fetch(
-            "http://localhost:5000/api/orders"
+            "https://giftora-backend-i5p6.onrender.com/api/orders"
         );
 
         if (!response.ok) {
@@ -67,7 +67,7 @@ const fetchMyOrders = async () => {
 
 const fetchMyQuotations = async () => {
     try {
-        const response = await fetch("http://localhost:5000/api/quotations");
+        const response = await fetch("https://giftora-backend-i5p6.onrender.com/api/quotations");
 
         if (!response.ok) {
             throw new Error("Failed to fetch quotations");
@@ -85,7 +85,7 @@ const fetchMyQuotations = async () => {
 
 const fetchMyConversations = async () => {
     try {
-        const response = await fetch("http://localhost:5000/api/messages");
+        const response = await fetch("https://giftora-backend-i5p6.onrender.com/api/messages");
         const data = await response.json();
 
         if (!response.ok) {
@@ -108,7 +108,7 @@ const handleStartConversation = async () => {
     }
 
     try {
-        const response = await fetch("http://localhost:5000/api/messages", {
+        const response = await fetch("https://giftora-backend-i5p6.onrender.com/api/messages", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
@@ -142,7 +142,7 @@ const handleSendReply = async () => {
 
     try {
         const response = await fetch(
-            `http://localhost:5000/api/messages/${selectedConversation._id}/reply`,
+            `https://giftora-backend-i5p6.onrender.com/api/messages/${selectedConversation._id}/reply`,
             {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
@@ -175,7 +175,7 @@ const handleSubmitQuotation = async () => {
     }
 
     try {
-        const response = await fetch("http://localhost:5000/api/quotations", {
+        const response = await fetch("https://giftora-backend-i5p6.onrender.com/api/quotations", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
@@ -212,7 +212,7 @@ const handleSubmitQuotation = async () => {
 const handleQuotationDecision = async (id, status) => {
     try {
         const response = await fetch(
-            `http://localhost:5000/api/quotations/${id}`,
+            `https://giftora-backend-i5p6.onrender.com/api/quotations/${id}`,
             {
                 method: "PUT",
                 headers: { "Content-Type": "application/json" },
@@ -260,7 +260,7 @@ formData.append("customerName", customerName);
 
     try {
         const response = await fetch(
-            "http://localhost:5000/api/orders",
+            "https://giftora-backend-i5p6.onrender.com/api/orders",
             {
                 method: "POST",
                 body: formData
@@ -284,7 +284,7 @@ setActivePage("My Orders");
 const fetchProducerProducts = async (producer) => {
     try {
         const response = await fetch(
-            `http://localhost:5000/api/products/producer/${producer._id}`
+            `https://giftora-backend-i5p6.onrender.com/api/products/producer/${producer._id}`
         );
 
         if (!response.ok) {
@@ -302,7 +302,7 @@ const fetchProducerProducts = async (producer) => {
     }
 };
     useEffect(() => {
-    fetch("http://localhost:5000/api/business")
+    fetch("https://giftora-backend-i5p6.onrender.com/api/business")
         .then(res => {
             if (!res.ok) {
                 throw new Error("Failed to fetch producer");
@@ -383,7 +383,7 @@ const fetchProducerProducts = async (producer) => {
                     <div className="producer-card" key={product._id}>
                         {product.images && product.images.length > 0 && (
                             <img
-                                src={`http://localhost:5000${product.images[0]}`}
+                                src={`https://giftora-backend-i5p6.onrender.com${product.images[0]}`}
                                 alt={product.name}
                             />
                         )}
@@ -554,7 +554,7 @@ const fetchProducerProducts = async (producer) => {
 
     {selectedProduct.images && selectedProduct.images.length > 0 && (
         <img
-            src={`http://localhost:5000${selectedProduct.images[0]}`}
+            src={`https://giftora-backend-i5p6.onrender.com${selectedProduct.images[0]}`}
             alt="Product Preview"
         />
     )}
@@ -843,7 +843,7 @@ const fetchProducerProducts = async (producer) => {
                     <h2>{order.productName}</h2>
                     {order.customizationDetails?.uploadedImage && (
     <img
-        src={`http://localhost:5000${order.customizationDetails.uploadedImage}`}
+        src={`https://giftora-backend-i5p6.onrender.com${order.customizationDetails.uploadedImage}`}
         alt="Uploaded customization"
         width="150"
     />
@@ -906,7 +906,7 @@ const fetchProducerProducts = async (producer) => {
 
                     {producer.logo && (
                         <img
-                            src={`http://localhost:5000${producer.logo}`}
+                            src={`https://giftora-backend-i5p6.onrender.com${producer.logo}`}
                             alt={producer.businessName}
                         />
                     )}

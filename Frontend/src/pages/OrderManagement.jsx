@@ -15,7 +15,7 @@ function OrderManagement() {
     const fetchOrders = async () => {
         try {
             const response = await fetch(
-                "http://localhost:5000/api/orders"
+                "https://giftora-backend-i5p6.onrender.com/api/orders"
             );
 
             const data = await response.json();
@@ -34,7 +34,7 @@ function OrderManagement() {
             setLoading(true);
 
             const response = await fetch(
-                `http://localhost:5000/api/orders/${id}/status`,
+                `https://giftora-backend-i5p6.onrender.com/api/orders/${id}/status`,
                 {
                     method: "PUT",
                     headers: {

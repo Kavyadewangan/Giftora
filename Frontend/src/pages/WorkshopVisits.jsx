@@ -6,7 +6,7 @@ function WorkshopVisits() {
     const [visits, setVisits] = useState([]);
 
     useEffect(() => {
-        fetch("http://localhost:5000/api/workshop-visits")
+        fetch("https://giftora-backend-i5p6.onrender.com/api/workshop-visits")
             .then(res => res.json())
             .then(data => setVisits(data))
             .catch(err => console.log(err));
@@ -14,7 +14,7 @@ function WorkshopVisits() {
     const updateStatus = async (id, status) => {
     try {
         const response = await fetch(
-            `http://localhost:5000/api/workshop-visits/${id}/status`,
+            `https://giftora-backend-i5p6.onrender.com/api/workshop-visits/${id}/status`,
             {
                 method: "PUT",
                 headers: {
